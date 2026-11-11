@@ -44,8 +44,8 @@ def read_root():
 
 @app.get("/health", tags=["General"])
 def health_check():
-    openai_key = os.getenv("OPENAI_API_KEY")
+    gemini_key = os.getenv("GEMINI_API_KEY")
     return {
         "status": "healthy",
-        "openai_configured": openai_key is not None
+        "openai_configured": gemini_key is not None
     }

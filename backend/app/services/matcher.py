@@ -7,7 +7,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = AsyncOpenAI(
+    api_key=os.getenv("GEMINI_API_KEY"),
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+)
 
 MATCH_PROMPT = """
 You are a senior recruiter comparing a CV with a job description.
@@ -40,7 +43,7 @@ async def match_job(cv_text: str, job_description: str) -> dict:
             {job_description}
         """
         response = await client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gemini-3.8-flash",
             messages=[
                 {"role": "system", "content": MATCH_PROMPT},  
                 {"role": "user", "content": user_message}

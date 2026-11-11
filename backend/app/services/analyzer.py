@@ -7,7 +7,10 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+client = AsyncOpenAI(
+    api_key=os.getenv("GEMINI_API_KEY"),
+    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
+)
 
 SYSTEM_PROMPT = """
 You are a senior recruiter with 10 years of experience.
@@ -49,7 +52,7 @@ async def analyze_resume(text: str) -> dict:
 
     try:
         response = await client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gemini-3.8-flash",
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": f"Here is the CV to analyze:\n\n{text}"} # the CV text
@@ -61,7 +64,6 @@ async def analyze_resume(text: str) -> dict:
         raw = re.sub(r"```json\s*", "", raw)
         raw = re.sub(r"```\s*", "", raw)
         raw = raw.strip()
-        
         data= json.loads(raw)
 
         return data

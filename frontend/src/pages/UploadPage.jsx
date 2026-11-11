@@ -7,7 +7,7 @@ import { uploadResume, analyzeResume, matchJob } from "../services/api"
 function UploadPage() {
   const [file, setFile] = useState(null)
   const [jobDescription, setJobDescription] = useState("")
-  const { setResult, setLoading, setError } = useResumeStore()
+  const { setResult, setLoading, setError, isLoading } = useResumeStore()
 
   const navigate = useNavigate()
 
@@ -84,9 +84,9 @@ function UploadPage() {
         <button
           className="analyze-btn"
           onClick={handleAnalyze}
-          disabled={!file}
+          disabled={!file || isLoading}
         >
-          ✨ Analyze resume now
+          {isLoading ? "Analyzing..." : "✨ Analyze resume now"}
         </button>
 
       </div>
