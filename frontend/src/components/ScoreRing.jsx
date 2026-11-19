@@ -1,7 +1,16 @@
+import { useState, useEffect } from 'react'
 const ScoreRing = ({ score, label }) => {
   const radius = 53
   const circumference = 2 * Math.PI * radius
-  const offset = circumference * (1 - score / 100)
+
+  const [animated, setAnimated] = useState(0)
+  useEffect(() => {
+    const timer = setTimeout(() => setAnimated(score), 100)
+    return () => clearTimeout(timer)
+  }, [score])
+
+  const offset = circumference * (1 - animated / 100)
+  const color = score >= 80 ? '#16A34A' : score >= 60 ? '#6D28D9' : '#D97706'
 
   return (
     <div className="score-wrap">
@@ -11,7 +20,8 @@ const ScoreRing = ({ score, label }) => {
         <circle
           cx="65" cy="65" r={radius}
           fill="none"
-          stroke="#EDE9FE"
+          stroke={color}
+          style={{ transition: 'stroke-dashoffset 1s ease' }}
           strokeWidth="10"
         />
 
