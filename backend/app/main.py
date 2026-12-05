@@ -36,7 +36,7 @@ app.include_router(match.router, prefix="/api", tags=["Matching"])
 @app.get("/",tags=["General"])
 def read_root():
     return {
-        "message": "Bienvenue sur AI Resume Analyzer API 🚀",
+        "message": "Bienvenue sur AI Resume Analyzer API",
         "status": "ok",
         "version": "1.0.0",
         "docs": "http://localhost:8000/docs"

@@ -47,7 +47,7 @@ The JSON must follow this exact structure:
 
 async def analyze_resume(text: str) -> dict:
     """
-    Sends the CV text to GPT-4o-mini and returns the analysis as a dict.
+    Sends the CV text to gemini-3.8-flash and returns the analysis as a dict.
     """
 
     try:
@@ -70,12 +70,12 @@ async def analyze_resume(text: str) -> dict:
     except RateLimitError:
         raise HTTPException(
             status_code=402,
-            detail="OpenAI quota exceeded. Please add credits at platform.openai.com."
+            detail="gemini quota exceeded. Please add credits at platform.openai.com."
         )
     except AuthenticationError:
         raise HTTPException(
             status_code=401,
-            detail="Invalid OpenAI API key. Please check your .env file."
+            detail="Invalid Gemini API key. Please check your .env file."
         )
     except json.JSONDecodeError as e:
         raise HTTPException(

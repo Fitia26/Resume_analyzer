@@ -1,4 +1,5 @@
 import {Link, useLocation} from 'react-router-dom'
+import { FileText } from 'lucide-react'
 
 function Navbar() {
   const location = useLocation()
@@ -7,7 +8,7 @@ function Navbar() {
   return (
     <nav className='navbar'>
       <div className="navbar-brand">
-        <div className="navbar-logo">📄</div>
+        <div className="navbar-logo"><FileText size={16} /></div>
         <span className="navbar-name">
           Resume<span className="navbar-name-accent">AI</span>
         </span>
@@ -28,10 +29,7 @@ function Navbar() {
         </Link>
       </div>
 
-      <Link to="/" className="navbar-btn">
-        <span>+</span>
-        <span>New analysis</span>
-      </Link>
+      <Link to="/" className="navbar-btn">New analysis</Link>
     </nav>
   )
 }
