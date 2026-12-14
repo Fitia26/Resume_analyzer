@@ -13,9 +13,14 @@ app = FastAPI(
     version="1.0.0"
 )
 
+origins = ["http://localhost:5173"]
+frontend_url = os.getenv("FRONTEND_URL")
+if frontend_url:
+    origins.append(frontend_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -36,10 +41,10 @@ app.include_router(match.router, prefix="/api", tags=["Matching"])
 @app.get("/",tags=["General"])
 def read_root():
     return {
-        "message": "Bienvenue sur AI Resume Analyzer API",
+        "message": "Welcome to AI Resume analyzer API",
         "status": "ok",
         "version": "1.0.0",
-        "docs": "http://localhost:8000/docs"
+        "docs": "/docs"
     }
 
 @app.get("/health", tags=["General"])
@@ -47,5 +52,5 @@ def health_check():
     gemini_key = os.getenv("GEMINI_API_KEY")
     return {
         "status": "healthy",
-        "openai_configured": gemini_key is not None
+        "gemini_configured": gemini_key is not None
     }
