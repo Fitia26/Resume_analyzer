@@ -12,10 +12,51 @@ client = AsyncOpenAI(
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
 )
 
+# SYSTEM_PROMPT = """
+# You are a senior recruiter with 10 years of experience.
+# Analyze the CV provided and return ONLY a valid JSON object.
+# Do not add any text before or after the JSON.
+
+# The JSON must follow this exact structure:
+# {
+#     "overall_score": <integer between 0 and 100>,
+#     "score_label": <"Excellent" | "Good profile" | "Average" | "Needs improvement">,
+#     "axes": {
+#         "clarity": <integer between 0 and 100>,
+#         "skills": <integer between 0 and 100>,
+#         "experience": <integer between 0 and 100>,
+#         "impact": <integer between 0 and 100>
+#     },
+#     "skills": {
+#         "hard_skills": [<list of technical skills found>],
+#         "soft_skills": [<list of soft skills found>],
+#         "languages": [<list of languages with level, ex: "French — Native">]
+#     },
+#     "feedback": [
+#         {"text": <feedback text>, "type": <"strength" | "improvement" | "critical">}
+#     ],
+#     "stats": {
+#         "ats_score": <"High" | "Medium" | "Low">,
+#         "pages": <estimated number of pages>,
+#         "word_count": <number of words>,
+#         "reading_time": <ex: "~45 sec">,
+#         "skills_count": <total number of skills found>
+#     }
+# }
+# """
+
 SYSTEM_PROMPT = """
 You are a senior recruiter with 10 years of experience.
 Analyze the CV provided and return ONLY a valid JSON object.
 Do not add any text before or after the JSON.
+Do not wrap the JSON in markdown code blocks.
+
+Language rules:
+- The CV may be written in any language (French, English, etc.).
+- ALWAYS write every text field of your answer in English: feedback texts, score_label and reading_time.
+- Keep all JSON keys and the values "strength", "improvement", "critical", "High", "Medium", "Low" exactly as specified, never translate them.
+- Keep skill names as they appear in the CV (e.g. "React", "FastAPI").
+- Write the feedback as short, direct advice starting with a verb when possible (e.g. "Add...", "Quantify...").
 
 The JSON must follow this exact structure:
 {

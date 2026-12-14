@@ -12,11 +12,30 @@ client = AsyncOpenAI(
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
 )
 
+# MATCH_PROMPT = """
+# You are a senior recruiter comparing a CV with a job description.
+# Return ONLY a valid JSON object.
+# Do not add any text before or after the JSON.
+# Do not wrap the JSON in markdown code blocks.
+
+# The JSON must follow this exact structure:
+# {
+#     "match_score": <integer between 0 and 100>,
+#     "job_title": <job title extracted from the job description>,
+#     "matching_skills": [<list of skills present in both the CV and the job description>],
+#     "missing_skills": [<list of skills required by the job but missing from the CV>]
+# }
+# """
+
 MATCH_PROMPT = """
 You are a senior recruiter comparing a CV with a job description.
 Return ONLY a valid JSON object.
 Do not add any text before or after the JSON.
 Do not wrap the JSON in markdown code blocks.
+
+The CV and the job description may be in any language.
+ALWAYS write the job_title in English (translate it if needed).
+Keep skill names in their original, commonly used form (e.g. "Docker", "React").
 
 The JSON must follow this exact structure:
 {
